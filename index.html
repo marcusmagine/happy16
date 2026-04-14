@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grattis på 16-dagen Stella</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:         #FFD166;
+      --coral:        #F07167;
+      --bg:           #0d0d1a;
+      --bg2:          #000000;
+      --text:         #ffffff;
+      --muted:        #ccc;
+      --glass:        rgba(255,255,255,0.05);
+      --glass-border: rgba(255,255,255,0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── COVER ─── */
+    #cover {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      z-index: 500;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #cover.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .cover-logo {
+      font-family: 'Anton', Impact, Arial Black, sans-serif;
+      font-size: clamp(2.5rem, 10vw, 5rem);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      line-height: 1;
+      text-align: center;
+    }
+    .cover-logo span { color: var(--gold); }
+
+    .cover-sub {
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      color: var(--muted);
+      text-transform: uppercase;
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+    .btn {
+      display: inline-block;
+      border: 1px solid white;
+      color: white;
+      background: rgba(0,0,0,0.6);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 14px 40px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+      border-radius: 4px;
+    }
+    .btn:hover { background: var(--gold); border-color: var(--gold); color: #000; }
+    .btn.gold  { border-color: var(--gold); color: var(--gold); }
+    .btn.gold:hover { background: var(--gold); color: #000; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 30%, rgba(255,209,102,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 20% 70%, rgba(240,113,103,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.5em;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Anton', Impact, Arial Black, sans-serif;
+      font-size: clamp(3.5rem, 14vw, 9rem);
+      line-height: 1;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .hero-title .accent       { color: var(--gold); }
+    .hero-title .accent-coral { color: var(--coral); }
+
+    .hero-sub {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--muted);
+      max-width: 460px;
+      line-height: 1.7;
+      margin: 1.5rem auto 2.5rem;
+    }
+
+    /* ─── SCROLLING BANNER ─── */
+    .banner {
+      background: var(--gold);
+      color: #000;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0.75rem 0;
+    }
+    .banner-track {
+      display: inline-flex;
+      animation: scroll-left 20s linear infinite;
+    }
+    .banner-track span {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 1rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 0 2rem;
+    }
+    .banner-track span.dot { color: var(--coral); font-size: 1.2rem; padding: 0 0.5rem; }
+    @keyframes scroll-left {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTIONS ─── */
+    .section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.5em;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.1); }
+
+    /* ─── MESSAGE ─── */
+    .message-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: clamp(1.5rem, 5vw, 3rem);
+    }
+    .message-card p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.85;
+      color: #ddd;
+      font-weight: 400;
+    }
+    .message-card p + p { margin-top: 1.25rem; }
+    .message-sign {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* ─── CITIES ─── */
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 700px) { .cities-grid { grid-template-columns: 1fr; } }
+
+    .city-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .city-card:hover { transform: translateY(-4px); border-color: rgba(255,209,102,0.3); }
+
+    .city-card-top {
+      padding: clamp(1.5rem, 4vw, 2rem);
+      border-bottom: 1px solid var(--glass-border);
+      background: linear-gradient(135deg, rgba(255,209,102,0.07) 0%, rgba(240,113,103,0.04) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .city-card-top::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,209,102,0.12) 0%, transparent 70%);
+    }
+
+    .city-number {
+      font-size: 0.62rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .city-name {
+      font-family: 'Anton', Impact, Arial Black, sans-serif;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1;
+      position: relative;
+    }
+    .city-country {
+      margin-top: 0.4rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .city-body { padding: clamp(1.2rem, 3vw, 1.75rem); }
+    .city-desc {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: #bbb;
+      margin-bottom: 1.25rem;
+    }
+    .city-vibes { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .vibe-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold);
+      border: 1px solid rgba(255,209,102,0.25);
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    /* ─── TIMELINE ─── */
+    .timeline { display: flex; flex-direction: column; }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 64px 1px 1fr;
+      gap: 0 1.5rem;
+    }
+    .tl-date {
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      font-weight: 700;
+      text-align: right;
+      padding-top: 0.2rem;
+      text-transform: uppercase;
+    }
+    .tl-line { display: flex; flex-direction: column; align-items: center; }
+    .tl-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+      box-shadow: 0 0 10px var(--gold), 0 0 20px rgba(255,209,102,0.3);
+    }
+    .tl-connector { flex: 1; width: 1px; background: rgba(255,255,255,0.1); min-height: 1.5rem; }
+    .tl-body { padding-bottom: 2.5rem; }
+    .tl-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; letter-spacing: 0.5px; }
+    .tl-desc  { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+    /* ─── TRIP INFO BLOCK ─── */
+    .trip-block {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .trip-top {
+      background: linear-gradient(135deg, rgba(255,209,102,0.08) 0%, rgba(240,113,103,0.06) 100%);
+      border-bottom: 1px solid var(--glass-border);
+      padding: clamp(1.5rem, 5vw, 3rem);
+      position: relative;
+      overflow: hidden;
+    }
+    .trip-top::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,209,102,0.12) 0%, transparent 70%);
+    }
+    .trip-wordmark {
+      font-family: 'Anton', Impact, Arial Black, sans-serif;
+      font-size: clamp(2rem, 7vw, 4.5rem);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      line-height: 1;
+      position: relative;
+    }
+    .trip-wordmark .w-accent { color: var(--gold); }
+    .trip-sub {
+      margin-top: 0.75rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .trip-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.5rem;
+      padding: clamp(1.5rem, 5vw, 2.5rem);
+    }
+    .stat-label { font-size: 0.65rem; letter-spacing: 0.35em; color: var(--muted); text-transform: uppercase; font-weight: 600; margin-bottom: 0.3rem; }
+    .stat-value { font-size: 1rem; font-weight: 700; }
+    .stat-value.hi { color: var(--gold); }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,209,102,0.4), transparent);
+      margin: 0;
+    }
+
+    /* ─── CLOSING ─── */
+    .closing-section {
+      background: var(--bg2);
+      text-align: center;
+      padding: 6rem 1.5rem 9rem;
+    }
+    .closing-headline {
+      font-family: 'Anton', Impact, Arial Black, sans-serif;
+      font-size: clamp(3rem, 12vw, 7rem);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 2rem;
+    }
+    .closing-headline .c-gold  { color: var(--gold); }
+    .closing-headline .c-coral { color: var(--coral); }
+    .closing-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 420px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    /* ─── STICKY BOTTOM CTA ─── */
+    #bottom-cta {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 300;
+      padding: 1rem 1.5rem;
+      padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(13,13,26,0.98) 60%, transparent);
+      display: flex;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+    #bottom-cta button { width: 100%; max-width: 400px; text-align: center; }
+
+    /* ─── AI STICKER ─── */
+    #ai-sticker {
+      position: fixed;
+      bottom: 6rem; right: 1rem;
+      z-index: 200;
+      animation: sticker-wobble 4s ease-in-out infinite;
+      cursor: default;
+    }
+    @keyframes sticker-wobble {
+      0%,100% { transform: rotate(-6deg); }
+      50%      { transform: rotate(-2deg); }
+    }
+    #ai-sticker:hover { animation: none; transform: rotate(0deg) scale(1.08); transition: transform 0.2s; }
+
+    .sticker-inner {
+      background: var(--gold);
+      color: #000;
+      border-radius: 50%;
+      width: 90px; height: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: 0 4px 20px rgba(255,209,102,0.4), 3px 3px 0 rgba(0,0,0,0.3);
+      padding: 0.5rem;
+      text-align: center;
+    }
+    .sticker-emoji { font-size: 1.4rem; line-height: 1; }
+    .sticker-text {
+      font-size: 0.5rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      .tl-item { grid-template-columns: 48px 1px 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── COVER ── -->
+  <div id="cover">
+    <div class="cover-logo">Grattis<br /><span>16</span><br />Stella</div>
+    <p class="cover-sub">Pappa har något till dig</p>
+    <button class="btn" onclick="reveal()">Öppna det</button>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <p class="hero-eyebrow">Grattis på 16-dagen, Stella</p>
+    <h1 class="hero-title">
+      Du <span class="accent">väljer</span><br />
+      vart vi åker
+    </h1>
+    <p class="hero-sub">Barcelona, Milano eller Venedig — en lång helg, bara vi två. Du bestämmer.</p>
+  </section>
+
+  <!-- ── SCROLLING BANNER ── -->
+  <div class="banner" aria-hidden="true">
+    <div class="banner-track">
+      <span>Barcelona</span><span class="dot">✦</span>
+      <span>Milano</span><span class="dot">✦</span>
+      <span>Venedig</span><span class="dot">✦</span>
+      <span>Ditt val</span><span class="dot">✦</span>
+      <span>Vår resa</span><span class="dot">✦</span>
+      <span>Vår eller höst 2026</span><span class="dot">✦</span>
+      <span>Barcelona</span><span class="dot">✦</span>
+      <span>Milano</span><span class="dot">✦</span>
+      <span>Venedig</span><span class="dot">✦</span>
+      <span>Ditt val</span><span class="dot">✦</span>
+      <span>Vår resa</span><span class="dot">✦</span>
+      <span>Vår eller höst 2026</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ── MESSAGE ── -->
+  <div class="section">
+    <div class="section-label">En lapp till dig</div>
+    <div class="message-card">
+      <p>Stella, du fyller 16 år och det ska firas på riktigt. Inte med en pryl — utan med en upplevelse du kommer att minnas.</p>
+      <p>Jag lovar dig en cityresa, bara vi två. Du väljer stad: Barcelona, Milano eller Venedig. Förslaget är 7–10 maj, men om det inte passar dig kan vi hitta ett annat datum under vår eller höst — det bestämmer du.</p>
+      <p>Packa väskan. Vi åker.</p>
+      <div class="message-sign">— Med kärlek, Pappa x</div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ── CITIES ── -->
+  <div class="section">
+    <div class="section-label">Dina tre val</div>
+    <div class="cities-grid">
+
+      <div class="city-card">
+        <div class="city-card-top">
+          <div class="city-number">Val 01</div>
+          <div class="city-name">Barcelona</div>
+          <div class="city-country">Spanien</div>
+        </div>
+        <div class="city-body">
+          <p class="city-desc">Sagrada Família, stränder, tapas i gamla stan och en stad som lever dygnet runt. Solcreme och sneakers.</p>
+          <div class="city-vibes">
+            <span class="vibe-tag">Sol</span>
+            <span class="vibe-tag">Strand</span>
+            <span class="vibe-tag">Arkitektur</span>
+            <span class="vibe-tag">Mat</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-card-top">
+          <div class="city-number">Val 02</div>
+          <div class="city-name">Milano</div>
+          <div class="city-country">Italien</div>
+        </div>
+        <div class="city-body">
+          <p class="city-desc">Mode, design och världens bästa pizza. Navigli-kanaler, aperitivo och en stad som tar stil på allvar.</p>
+          <div class="city-vibes">
+            <span class="vibe-tag">Mode</span>
+            <span class="vibe-tag">Design</span>
+            <span class="vibe-tag">Mat</span>
+            <span class="vibe-tag">Kultur</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-card-top">
+          <div class="city-number">Val 03</div>
+          <div class="city-name">Venedig</div>
+          <div class="city-country">Italien</div>
+        </div>
+        <div class="city-body">
+          <p class="city-desc">Inga bilar, bara kanaler och broar. En stad som inte liknar någon annan i världen. Gondoler och gelato.</p>
+          <div class="city-vibes">
+            <span class="vibe-tag">Kanaler</span>
+            <span class="vibe-tag">Historia</span>
+            <span class="vibe-tag">Unik</span>
+            <span class="vibe-tag">Romantik</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ── TIMELINE ── -->
+  <div class="section">
+    <div class="section-label">Resan</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">Dag 1</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-body">
+          <div class="tl-title">Vi flyger ✈</div>
+          <div class="tl-desc">Avgång från Stockholm. Förslaget är 7 maj — men du väljer datum.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Dag 1–3</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-body">
+          <div class="tl-title">Din stad 🌍</div>
+          <div class="tl-desc">Utforska, ät, upplev. Vi har tre nätter och gör precis det du vill.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Dag 4</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-body">
+          <div class="tl-title">Hem ✦</div>
+          <div class="tl-desc">Tillbaka med minnen som håller länge.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ── TRIP INFO BLOCK ── -->
+  <div class="section">
+    <div class="section-label">Det praktiska</div>
+    <div class="trip-block">
+      <div class="trip-top">
+        <div class="trip-wordmark">DIN <span class="w-accent">RESA</span></div>
+        <div class="trip-sub">Barcelona · Milano · Venedig</div>
+      </div>
+      <div class="trip-stats">
+        <div>
+          <div class="stat-label">Föreslagna datum</div>
+          <div class="stat-value hi">7–10 Maj 2026</div>
+        </div>
+        <div>
+          <div class="stat-label">Alternativ</div>
+          <div class="stat-value">Vår eller höst — du bestämmer</div>
+        </div>
+        <div>
+          <div class="stat-label">Resdagar</div>
+          <div class="stat-value">4 dagar</div>
+        </div>
+        <div>
+          <div class="stat-label">Sällskap</div>
+          <div class="stat-value">Du och Pappa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CLOSING ── -->
+  <hr class="divider" />
+  <section class="closing-section">
+    <h2 class="closing-headline">
+      VÄLJ DIN<br />
+      <span class="c-gold">STAD</span><span class="c-coral">.</span>
+    </h2>
+    <p class="closing-sub">Grattis på 16-dagen, Stella. Äventyret är ditt att välja.</p>
+  </section>
+
+  <!-- ── STICKY BOTTOM CTA ── -->
+  <div id="bottom-cta">
+    <button class="btn gold" onclick="window.scrollBy({top: window.innerHeight * 0.85, behavior: 'smooth'})">Utforska ↓</button>
+  </div>
+
+  <!-- ── AI STICKER ── -->
+  <div id="ai-sticker">
+    <div class="sticker-inner">
+      <span class="sticker-emoji">🤖</span>
+      <span class="sticker-text">ord av AI<br/>känslor av Pappa</span>
+    </div>
+  </div>
+
+  <script>
+    function reveal() {
+      document.getElementById('cover').classList.add('hidden');
+    }
+
+    const cta = document.getElementById('bottom-cta');
+    function checkScroll() {
+      const scrolled = window.scrollY + window.innerHeight;
+      const total = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      const nearBottom = scrolled >= total - 300;
+      cta.style.opacity = nearBottom ? '0' : '1';
+      cta.style.pointerEvents = nearBottom ? 'none' : 'auto';
+    }
+    window.addEventListener('scroll', checkScroll, { passive: true });
+    window.addEventListener('load', checkScroll);
+  </script>
+
+</body>
+</html>
